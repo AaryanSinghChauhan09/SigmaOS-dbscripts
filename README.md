@@ -1,6 +1,6 @@
 # SigmaOS-dbscripts
 
-SigmaOS dbscripts component (Arch Linux inspired)
+SigmaOS dbscripts component (SigmaOS inspired)
 
 - **Category:** Databases
 - **Engine:** database_tool

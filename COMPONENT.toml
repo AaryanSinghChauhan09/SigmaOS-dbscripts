@@ -3,7 +3,7 @@ name = "SigmaOS-dbscripts"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "SigmaOS dbscripts component (Arch Linux inspired)"
+description = "SigmaOS dbscripts component (SigmaOS inspired)"
 upstream = ["https://github.com/archlinux/dbscripts"]
 
 [contract]
