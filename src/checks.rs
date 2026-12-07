@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
-use crate::pkgfile::{PkgInfo, extract_pkginfo};
+use crate::pkgfile::{extract_pkginfo, PkgInfo};
 use crate::DbError;
 
 /// Configuration for the validation pipeline (mirrors `config`).
@@ -26,22 +26,59 @@ impl Default for DbConfig {
     fn default() -> Self {
         Self {
             allowed_licenses: vec![
-                "AGPL".into(), "Apache".into(), "Artistic".into(), "BSD".into(),
-                "CC0".into(), "CC-BY-SA".into(), "CC-BY".into(), "CC-BY-NC".into(),
-                "CC-BY-ND".into(), "CC-BY-NC-SA".into(), "CC-BY-NC-ND".into(),
-                "CDDL".into(), "CPL".into(), "EPL".into(), "Expat".into(),
-                "FSFAP".into(), "GFDL".into(), "GPL".into(), "GPL1".into(),
-                "GPL2".into(), "GPL3".into(), "GPLv2".into(), "GPLv3".into(),
-                "ISC".into(), "LGPL".into(), "LGPL2.1".into(), "LGPL3".into(),
-                "MIT".into(), "MPL".into(), "MPL1.1".into(), "MPL2.0".into(),
-                "NCSA".into(), "OFL".into(), "PHP".into(), "Python".into(),
-                "Ruby".into(), "custom".into(), "Unlicense".into(),
-                "WTFPL".into(), "ZPL".into(), "ZPL2.1".into(),
+                "AGPL".into(),
+                "Apache".into(),
+                "Artistic".into(),
+                "BSD".into(),
+                "CC0".into(),
+                "CC-BY-SA".into(),
+                "CC-BY".into(),
+                "CC-BY-NC".into(),
+                "CC-BY-ND".into(),
+                "CC-BY-NC-SA".into(),
+                "CC-BY-NC-ND".into(),
+                "CDDL".into(),
+                "CPL".into(),
+                "EPL".into(),
+                "Expat".into(),
+                "FSFAP".into(),
+                "GFDL".into(),
+                "GPL".into(),
+                "GPL1".into(),
+                "GPL2".into(),
+                "GPL3".into(),
+                "GPLv2".into(),
+                "GPLv3".into(),
+                "ISC".into(),
+                "LGPL".into(),
+                "LGPL2.1".into(),
+                "LGPL3".into(),
+                "MIT".into(),
+                "MPL".into(),
+                "MPL1.1".into(),
+                "MPL2.0".into(),
+                "NCSA".into(),
+                "OFL".into(),
+                "PHP".into(),
+                "Python".into(),
+                "Ruby".into(),
+                "custom".into(),
+                "Unlicense".into(),
+                "WTFPL".into(),
+                "ZPL".into(),
+                "ZPL2.1".into(),
             ],
-            pkg_exts: vec![".pkg.tar.zst".into(), ".pkg.tar.xz".into(), ".pkg.tar.gz".into()],
+            pkg_exts: vec![
+                ".pkg.tar.zst".into(),
+                ".pkg.tar.xz".into(),
+                ".pkg.tar.gz".into(),
+            ],
             pkgrepos: vec![
-                "core".into(), "extra".into(), "multilib".into(),
-                "testing".into(), "staging".into(),
+                "core".into(),
+                "extra".into(),
+                "multilib".into(),
+                "testing".into(),
+                "staging".into(),
             ],
             debugrepos: vec!["debug".into()],
         }
@@ -64,10 +101,12 @@ pub fn scan_pkgfiles(dir: &Path, config: &DbConfig) -> Vec<PathBuf> {
         for e in entries.flatten() {
             let p = e.path();
             if p.is_file()
-                && config
-                    .pkg_exts
-                    .iter()
-                    .any(|ext| p.file_name().and_then(|n| n.to_str()).unwrap_or("").ends_with(ext.as_str()))
+                && config.pkg_exts.iter().any(|ext| {
+                    p.file_name()
+                        .and_then(|n| n.to_str())
+                        .unwrap_or("")
+                        .ends_with(ext.as_str())
+                })
             {
                 out.push(p);
             }

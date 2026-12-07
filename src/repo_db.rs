@@ -41,10 +41,7 @@ impl RepoDb {
             .map_err(|e| DbError::InvalidPkgFile(format!("{}: {e}", path.display())))?;
         let mut archive = tar::Archive::new(data.as_slice());
         let mut db = RepoDb::new();
-        for entry in archive
-            .entries()
-            .map_err(|e| DbError::Tar(e.to_string()))?
-        {
+        for entry in archive.entries().map_err(|e| DbError::Tar(e.to_string()))? {
             let mut entry = entry.map_err(|e| DbError::Tar(e.to_string()))?;
             let p = entry
                 .path()
@@ -184,11 +181,7 @@ pub fn write_repo_db(db: &RepoDb, out: &Path) -> Result<(), DbError> {
         header.set_mode(0o644);
         header.set_cksum();
         builder
-            .append_data(
-                &mut header,
-                format!("{stem}/desc"),
-                desc.as_bytes(),
-            )
+            .append_data(&mut header, format!("{stem}/desc"), desc.as_bytes())
             .map_err(|e| DbError::Tar(e.to_string()))?;
     }
     builder.finish().map_err(|e| DbError::Tar(e.to_string()))?;
@@ -264,7 +257,11 @@ mod tests {
     fn test_repo_remove() {
         let dir = tempfile::tempdir().unwrap();
         let db_path = dir.path().join("extra.db");
-        repo_add(&db_path, &[info("foo", "1.0", "1"), info("bar", "1.0", "1")]).unwrap();
+        repo_add(
+            &db_path,
+            &[info("foo", "1.0", "1"), info("bar", "1.0", "1")],
+        )
+        .unwrap();
         repo_remove(&db_path, &["foo".to_string()]).unwrap();
         let db = RepoDb::load(&db_path).unwrap();
         assert_eq!(db.packages.len(), 1);

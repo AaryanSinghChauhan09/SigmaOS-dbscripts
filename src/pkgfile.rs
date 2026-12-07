@@ -192,13 +192,8 @@ pub fn parse_buildinfo(text: &str) -> BuildInfo {
 
 /// Decompress package archive bytes based on extension/magic.
 fn decompress(data: &[u8], path: &Path) -> Result<Vec<u8>, DbError> {
-    let name = path
-        .file_name()
-        .and_then(|n| n.to_str())
-        .unwrap_or("");
-    let out = if name.ends_with(".zst")
-        || data.starts_with(&[0x28, 0xB5, 0x2F, 0xFD])
-    {
+    let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    let out = if name.ends_with(".zst") || data.starts_with(&[0x28, 0xB5, 0x2F, 0xFD]) {
         zstd::stream::decode_all(data)
             .map_err(|e| DbError::InvalidPkgFile(format!("zstd: {e}")))?
             .to_vec()
@@ -227,17 +222,17 @@ fn extract_file(path: &Path, wanted: &str) -> Result<String, DbError> {
         .map_err(|e| DbError::InvalidPkgFile(format!("{}: {e}", path.display())))?;
     let tar_bytes = decompress(&data, path)?;
     let mut archive = tar::Archive::new(tar_bytes.as_slice());
-    for entry in archive
-        .entries()
-        .map_err(|e| DbError::Tar(e.to_string()))?
-    {
+    for entry in archive.entries().map_err(|e| DbError::Tar(e.to_string()))? {
         let mut entry = entry.map_err(|e| DbError::Tar(e.to_string()))?;
         let entry_path = entry
             .path()
             .map_err(|e| DbError::Tar(e.to_string()))?
             .to_path_buf();
         // Entries may be "./.PKGINFO" or ".PKGINFO".
-        let normalized = entry_path.to_string_lossy().trim_start_matches("./").to_string();
+        let normalized = entry_path
+            .to_string_lossy()
+            .trim_start_matches("./")
+            .to_string();
         if normalized == wanted {
             let mut text = String::new();
             entry
@@ -265,7 +260,8 @@ mod tests {
             h.set_size(pkginfo.len() as u64);
             h.set_mode(0o644);
             h.set_cksum();
-            b.append_data(&mut h, ".PKGINFO", pkginfo.as_bytes()).unwrap();
+            b.append_data(&mut h, ".PKGINFO", pkginfo.as_bytes())
+                .unwrap();
             let bi = "builddate = 1700000000\npackager = TU\ninstalled\nfoo-1-1-x86_64\n";
             let mut h2 = tar::Header::new_gnu();
             h2.set_size(bi.len() as u64);

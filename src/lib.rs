@@ -21,7 +21,10 @@ pub mod error;
 pub mod pkgfile;
 pub mod repo_db;
 
+pub use checks::{
+    check_license, check_not_in_repo, check_pkgfile, check_splitpkgs, validate_staging, DbConfig,
+    ValidationReport,
+};
 pub use error::DbError;
-pub use pkgfile::{BuildInfo, PkgInfo, extract_buildinfo, extract_pkginfo};
-pub use checks::{DbConfig, ValidationReport, check_license, check_not_in_repo, check_pkgfile, check_splitpkgs, validate_staging};
-pub use repo_db::{RepoDb, repo_add, repo_remove, write_repo_db};
+pub use pkgfile::{extract_buildinfo, extract_pkginfo, BuildInfo, PkgInfo};
+pub use repo_db::{repo_add, repo_remove, write_repo_db, RepoDb};

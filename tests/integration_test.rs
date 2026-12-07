@@ -4,8 +4,8 @@ use std::collections::BTreeSet;
 use std::path::Path;
 
 use dbscripts::{
-    DbConfig, PkgInfo, RepoDb, check_license, check_not_in_repo, check_pkgfile,
-    check_splitpkgs, extract_pkginfo, repo_add, repo_remove, validate_staging,
+    check_license, check_not_in_repo, check_pkgfile, check_splitpkgs, extract_pkginfo, repo_add,
+    repo_remove, validate_staging, DbConfig, PkgInfo, RepoDb,
 };
 
 fn info(name: &str, base: &str, ver: &str, rel: &str, arch: &str) -> PkgInfo {
@@ -29,7 +29,8 @@ fn make_pkg(dir: &Path, stem: &str, pkginfo: &str) -> std::path::PathBuf {
         h.set_size(pkginfo.len() as u64);
         h.set_mode(0o644);
         h.set_cksum();
-        b.append_data(&mut h, ".PKGINFO", pkginfo.as_bytes()).unwrap();
+        b.append_data(&mut h, ".PKGINFO", pkginfo.as_bytes())
+            .unwrap();
         b.finish().unwrap();
     }
     let compressed = zstd::stream::encode_all(tar_data.as_slice(), 3).unwrap();
@@ -47,8 +48,8 @@ fn test_full_db_update_flow() {
     make_pkg(&staging, "foo-1.0-1-x86_64", pkginfo);
 
     let config = DbConfig::default();
-    let report = validate_staging(&staging, &config, &BTreeSet::new(), &BTreeSet::new(), false)
-        .unwrap();
+    let report =
+        validate_staging(&staging, &config, &BTreeSet::new(), &BTreeSet::new(), false).unwrap();
     assert_eq!(report.valid.len(), 1);
     assert!(report.rejected.is_empty());
 
@@ -71,8 +72,14 @@ fn test_rejects_symlink() {
     let target = dir.path().join("real.pkg.tar.zst");
     std::fs::write(&target, b"not a pkg").unwrap();
     std::os::unix::fs::symlink(&target, staging.join("foo-1-1-x86_64.pkg.tar.zst")).unwrap();
-    let report = validate_staging(&staging, &DbConfig::default(), &BTreeSet::new(), &BTreeSet::new(), false)
-        .unwrap();
+    let report = validate_staging(
+        &staging,
+        &DbConfig::default(),
+        &BTreeSet::new(),
+        &BTreeSet::new(),
+        false,
+    )
+    .unwrap();
     assert_eq!(report.valid.len(), 0);
     assert_eq!(report.rejected.len(), 1);
     assert!(report.rejected[0].1.contains("symbolic link"));
@@ -118,7 +125,14 @@ fn test_splitpkgs_grouping() {
 fn test_repo_add_remove_roundtrip() {
     let dir = tempfile::tempdir().unwrap();
     let db = dir.path().join("extra.db");
-    repo_add(&db, &[info("a", "a", "1", "1", "x86_64"), info("b", "b", "1", "1", "any")]).unwrap();
+    repo_add(
+        &db,
+        &[
+            info("a", "a", "1", "1", "x86_64"),
+            info("b", "b", "1", "1", "any"),
+        ],
+    )
+    .unwrap();
     let loaded = RepoDb::load(&db).unwrap();
     assert_eq!(loaded.packages.len(), 2);
     repo_remove(&db, &["a".to_string()]).unwrap();
