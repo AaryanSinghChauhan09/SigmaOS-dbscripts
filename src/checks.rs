@@ -259,10 +259,7 @@ pub fn validate_staging(
         }
     }
 
-    if let Err(e) = check_splitpkgs(&infos) {
-        // Batch-level failure: reject nothing individually but report.
-        return Err(e);
-    }
+    check_splitpkgs(&infos)?;
 
     report.valid = paths;
     Ok(report)

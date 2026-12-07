@@ -113,7 +113,7 @@ pub fn parse_pkginfo(text: &str) -> Result<PkgInfo, DbError> {
     let mut cur_key: Option<String> = None;
     let mut cur_vals: Vec<String> = Vec::new();
 
-    let mut flush = |info: &mut PkgInfo, key: &str, vals: &[String]| {
+    let flush = |info: &mut PkgInfo, key: &str, vals: &[String]| {
         let first = vals.first().cloned().unwrap_or_default();
         match key {
             "pkgname" => info.pkgname = first,
@@ -250,7 +250,6 @@ fn extract_file(path: &Path, wanted: &str) -> Result<String, DbError> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::Write;
 
     fn make_pkg(dir: &Path, name: &str, pkginfo: &str) -> std::path::PathBuf {
         let mut tar_data = Vec::new();

@@ -6,7 +6,6 @@
 //! `SigmaOS-rebuild-order` already parse.
 
 use std::collections::BTreeMap;
-use std::io::Write;
 use std::path::Path;
 
 use crate::pkgfile::PkgInfo;
