@@ -1,6 +1,6 @@
 ---
 name: sigmaos-dbscripts-maintenance
-description: Maintain SigmaOS-dbscripts (system): SigmaOS dbscripts component (SigmaOS inspired)
+description: "Maintain SigmaOS-dbscripts (system): SigmaOS dbscripts component (SigmaOS inspired)"
 ---
 
 # SigmaOS-dbscripts Maintenance & Parity Skill
