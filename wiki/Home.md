@@ -1,6 +1,6 @@
 # SigmaOS-dbscripts
 
-SigmaOS dbscripts component (SigmaOS inspired)
+Error types for the dbscripts component.
 
 ## Overview
 
