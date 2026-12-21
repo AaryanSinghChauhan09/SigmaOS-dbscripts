@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-dbscripts` code, tests, manifests, or
 | **Category** | Utilities |
 | **Language** | rust |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Tier 2 |
 | **Provides** | "repo-db-gen", "pkgfile-parser", "db-update-checks" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Implemented
+- **Test Evidence:** cargo test: 15 tests pass (.PKGINFO extract, repo.db roundtrip, staging validation)
+- **Next Milestone:** Hardware and runtime integration
+- **CI Workflows:** ci.yml, component-ci.yml
+- **Git State:** `main` @ 799e4c0; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
