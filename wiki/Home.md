@@ -4,7 +4,7 @@ Error types for the dbscripts component.
 
 ## Overview
 
-`SigmaOS-dbscripts` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-dbscripts` — Rust implementation of `archlinux/dbscripts`: the tooling that turns. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
