@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS dbscripts component (SigmaOS inspired)
+- **Description:** Rust implementation of `archlinux/dbscripts`: the tooling that turns
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-dbscripts` · Version `0.1.0` · Kind `database_tool` · Category `Databases`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
