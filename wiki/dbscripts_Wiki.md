@@ -4,7 +4,7 @@ SigmaOS dbscripts component (SigmaOS inspired)
 
 ## Component contract
 
-- **Provides:** repo-db-gen, pkgfile-parser, db-update-checks
+- **Provides:** `repo-db-gen`, `pkgfile-parser`, `db-update-checks`
 - **Maturity:** Implemented
 - **Language:** rust
 
