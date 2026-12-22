@@ -3,7 +3,7 @@ name = "SigmaOS-dbscripts"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS dbscripts component"
+description = "Rust implementation of `archlinux/dbscripts`: the tooling that turns"
 
 [lib]
 name = "dbscripts"
