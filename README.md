@@ -1,6 +1,6 @@
 # SigmaOS-dbscripts
 
-- **Description:** Error types for the dbscripts component
+- **Description:** Rust implementation of `archlinux/dbscripts`: the tooling that turns
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 6 source file(s), ~999 non-empty LOC
 - **Tests:** `tests/` present
