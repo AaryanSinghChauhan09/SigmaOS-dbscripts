@@ -4,6 +4,7 @@ tier = 2
 stability = "beta"
 language = "rust"
 description = "Rust implementation of `archlinux/dbscripts`: the tooling that turns"
+license = "GPL-3.0-or-later"
 upstream = ["https://github.com/archlinux/dbscripts"]
 
 [contract]
